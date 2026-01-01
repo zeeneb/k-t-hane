@@ -1,0 +1,55 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using kütühane.Models;
+using System.Linq;
+
+namespace kütühane.Controllers
+{
+    public class BookController : Controller
+    {
+        private readonly AppDbContext _context;
+
+        // Veritabanı bağlantısını içeri alıyoruz
+        public BookController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        // 1. LİSTELEME: Kitapları gösteren sayfa
+        public IActionResult Index()
+        {
+            var books = _context.Books.ToList();
+            return View(books);
+        }
+
+        // 2. EKLEME (Sayfayı Açma): Boş formu gösterir
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        // 3. EKLEME (Kaydetme): Formdan gelen veriyi DB'ye yazar
+        [HttpPost]
+        public IActionResult Create(Book book)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Books.Add(book);
+                _context.SaveChanges();
+                return RedirectToAction(nameof(Index));
+            }
+            return View(book);
+        }
+
+        // 4. SİLME: Id numarasına göre kitabı siler
+        public IActionResult Delete(int id)
+        {
+            var book = _context.Books.Find(id);
+            if (book != null)
+            {
+                _context.Books.Remove(book);
+                _context.SaveChanges();
+            }
+            return RedirectToAction(nameof(Index));
+        }
+    }
+}

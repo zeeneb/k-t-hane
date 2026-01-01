@@ -1,0 +1,41 @@
+﻿@model kütühane.Models.Book
+
+@{
+    ViewData["Title"] = "Yeni Kitap Ekle";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 shadow p-4 rounded bg-light">
+            <h2 class="text-center mb-4">📚 Yeni Kitap Kaydı</h2>
+            <hr />
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Kitap Adı</label>
+                    <input asp-for="Title" class="form-control" placeholder="Örn: Nutuk" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Yazar</label>
+                    <input asp-for="Author" class="form-control" placeholder="Örn: Mustafa Kemal Atatürk" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tür / Kategori</label>
+                    <input asp-for="Genre" class="form-control" placeholder="Örn: Tarih, Roman, Bilim" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Kapak Fotoğrafı URL</label>
+                    <input asp-for="ImageUrl" class="form-control" placeholder="https://resimlinki.com/gorsel.jpg" />
+                    <small class="text-muted">İnternetten bulduğunuz bir resim linkini buraya yapıştırabilirsiniz.</small>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <button type="submit" class="btn btn-success btn-lg">Veritabanına Kaydet</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Listeye Geri Dön</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
